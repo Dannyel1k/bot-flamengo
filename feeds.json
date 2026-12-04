@@ -1,0 +1,5 @@
+[
+  {"nome": "ge (via Google Notícias)", "url": "https://news.google.com/rss/search?q=Flamengo+site%3Age.globo.com+when%3A1d&hl=pt-BR&gl=BR&ceid=BR%3Apt-419", "estrangeiro": true, "palavras": ["Flamengo", "Fla", "Mengão"]},
+  {"nome": "Venê Casagrande (YouTube)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC084Mraf1n0rUIhz0V3sZfg", "estrangeiro": false},
+  {"nome": "Fabrizio Romano (YouTube)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng", "estrangeiro": true, "palavras": ["Flamengo", "Fla", "Mengão"]}
+]
