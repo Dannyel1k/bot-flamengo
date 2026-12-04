@@ -1,0 +1,56 @@
+name: Bot Flamengo
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Impede duas execuções simultâneas (evita notícias duplicadas)
+concurrency:
+  group: bot-flamengo
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # Pega a versão mais recente do branch, com o último enviados.json
+          ref: ${{ github.ref_name }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar o bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot_flamengo.py --uma-vez
+
+      - name: Salvar enviados.json
+        # Roda mesmo se o bot falhar no meio, para não reenviar o que já saiu
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f enviados.json ] || exit 0
+          git add enviados.json
+          if git diff --cached --quiet; then
+            echo "Nada novo para salvar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza enviados.json [skip ci]"
+          git pull --rebase
+          git push
